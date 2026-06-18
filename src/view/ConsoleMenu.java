@@ -22,20 +22,18 @@ public class ConsoleMenu extends JFrame {
     // Botones de acción
     private JButton btnAgregar, btnModificar, btnEliminar, btnLimpiar, btnReporte;
 
-    // Paleta de colores agradable
     private final Color COLOR_FONDO = Color.decode("#F4F6F9");
     private final Color COLOR_BOTON = Color.decode("#2980B9");
     private final Color COLOR_TEXTO_BOTON = Color.WHITE;
     private final Color COLOR_PANEL = Color.WHITE;
 
-    // Servicio para manejar los datos
     private TenisService tenisService;
 
     public ConsoleMenu() {
-        // Inicializamos nuestro servicio
+
         this.tenisService = new TenisService();
 
-        // Configuración básica de la ventana
+
         setTitle("Catálogo de Tenis - Gestión de Inventario");
         setSize(900, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -43,27 +41,22 @@ public class ConsoleMenu extends JFrame {
         setLayout(new BorderLayout(10, 10));
         getContentPane().setBackground(COLOR_FONDO);
 
-        // Inicializar la interfaz
         inicializarComponentes();
 
-        // Llenar la tabla al arrancar con los datos guardados en el archivo
         llenarTabla();
     }
 
     private void inicializarComponentes() {
-        // 1. PANEL SUPERIOR: Título
         JLabel lblTitulo = new JLabel("Gestión de Catálogo de Tenis", SwingConstants.CENTER);
         lblTitulo.setFont(new Font("Segoe UI", Font.BOLD, 24));
         lblTitulo.setForeground(Color.decode("#2C3E50"));
         lblTitulo.setBorder(new EmptyBorder(15, 0, 10, 0));
         add(lblTitulo, BorderLayout.NORTH);
 
-        // 2. PANEL CENTRAL: Formulario y Botones
         JPanel panelCentral = new JPanel(new BorderLayout(10, 10));
         panelCentral.setOpaque(false);
         panelCentral.setBorder(new EmptyBorder(0, 20, 0, 20));
 
-        // 2.1 Formulario
         JPanel panelFormulario = new JPanel(new GridLayout(5, 4, 15, 15));
         panelFormulario.setBackground(COLOR_PANEL);
         panelFormulario.setBorder(BorderFactory.createCompoundBorder(
@@ -71,7 +64,6 @@ public class ConsoleMenu extends JFrame {
                 new EmptyBorder(15, 15, 15, 15)
         ));
 
-        // Instanciar campos
         txtClave = new JTextField();
         txtMarca = new JTextField();
         txtModelo = new JTextField();
@@ -83,7 +75,7 @@ public class ConsoleMenu extends JFrame {
         chkEstatus = new JCheckBox("Activo (Disponible)");
         chkEstatus.setBackground(COLOR_PANEL);
 
-        // Añadir etiquetas y campos
+
         panelFormulario.add(crearLabel("Clave (ID):")); panelFormulario.add(txtClave);
         panelFormulario.add(crearLabel("Marca:")); panelFormulario.add(txtMarca);
         panelFormulario.add(crearLabel("Modelo:")); panelFormulario.add(txtModelo);
@@ -96,7 +88,7 @@ public class ConsoleMenu extends JFrame {
 
         panelCentral.add(panelFormulario, BorderLayout.CENTER);
 
-        // 2.2 Panel de Botones
+
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
         panelBotones.setOpaque(false);
 
@@ -115,7 +107,6 @@ public class ConsoleMenu extends JFrame {
         panelCentral.add(panelBotones, BorderLayout.SOUTH);
         add(panelCentral, BorderLayout.CENTER);
 
-        // 3. PANEL INFERIOR: Tabla
         JPanel panelTabla = new JPanel(new BorderLayout());
         panelTabla.setBorder(new EmptyBorder(10, 20, 20, 20));
         panelTabla.setOpaque(false);
@@ -134,7 +125,6 @@ public class ConsoleMenu extends JFrame {
 
         add(panelTabla, BorderLayout.SOUTH);
 
-        // 4. Asignar Eventos
         asignarEventos();
     }
 
@@ -145,7 +135,7 @@ public class ConsoleMenu extends JFrame {
         return label;
     }
 
-    // Se ajustó este método para recibir el color y forzar el pintado
+
     private JButton crearBoton(String texto, Color colorFondo) {
         JButton boton = new JButton(texto);
         boton.setBackground(colorFondo);
@@ -154,7 +144,7 @@ public class ConsoleMenu extends JFrame {
         boton.setFocusPainted(false);
         boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        // SOLUCIÓN PARA BOTONES BLANCOS EN WINDOWS/MAC:
+
         boton.setOpaque(true);
         boton.setBorderPainted(false);
 
@@ -238,13 +228,10 @@ public class ConsoleMenu extends JFrame {
     }
 
     private void llenarTabla() {
-        // Limpiamos la tabla primero
         modeloTabla.setRowCount(0);
 
-        // Obtenemos los datos del servicio
         List<Tenis> inventario = tenisService.obtenerInventario();
 
-        // Usamos un ciclo clásico para llenar la tabla fila por fila
         for (int i = 0; i < inventario.size(); i++) {
             Tenis t = inventario.get(i);
 
