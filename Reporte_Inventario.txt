@@ -1,0 +1,9 @@
+==================================================
+          REPORTE DE INVENTARIO DE TENIS          
+==================================================
+
+Clave: 1
+Marca y Modelo: Nike Jordan air
+Talla: 25 | Costo: $1000
+Existencias: 25 | Reorden: 10
+--------------------------------------------------
